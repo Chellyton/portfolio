@@ -125,7 +125,12 @@ img {
 .header-link {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 7px;
+}
+
+.header-whatsapp:hover,
+.header-whatsapp:focus-visible {
+  color: #59e890;
 }
 
 .hero {
@@ -264,6 +269,22 @@ img {
 .button-secondary:focus-visible {
   border-color: rgba(189, 125, 255, 0.45);
   color: var(--foreground);
+}
+
+.button-whatsapp {
+  background: #25d366;
+  color: #07170c;
+  box-shadow: 0 10px 38px rgba(37, 211, 102, 0.2);
+}
+
+.button-whatsapp:hover,
+.button-whatsapp:focus-visible {
+  background: #42df7c;
+  box-shadow: 0 14px 44px rgba(37, 211, 102, 0.28);
+}
+
+.button-whatsapp svg {
+  flex: 0 0 auto;
 }
 
 .hero-stats {

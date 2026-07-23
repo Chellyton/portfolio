@@ -1,3 +1,8 @@
+import { IconBrandWhatsapp } from "@tabler/icons-react";
+
+const whatsappUrl =
+  "https://wa.me/5561981075351?text=Ol%C3%A1%2C%20Chellyton!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20site.";
+
 const projects = [
   {
     number: "01",
@@ -65,12 +70,14 @@ export default function Home() {
         </nav>
 
         <a
-          className="header-link"
-          href="https://github.com/Chellyton"
+          className="header-link header-whatsapp"
+          href={whatsappUrl}
           target="_blank"
           rel="noreferrer"
+          aria-label="Conversar com Chellyton pelo WhatsApp"
         >
-          GitHub <span aria-hidden="true">↗</span>
+          <IconBrandWhatsapp size={17} stroke={1.8} aria-hidden="true" />
+          WhatsApp
         </a>
       </header>
 
@@ -112,8 +119,8 @@ export default function Home() {
               <dd>Sites publicados</dd>
             </div>
             <div>
-              <dt>100%</dt>
-              <dd>Mobile first</dd>
+              <dt>1:1</dt>
+              <dd>Processo colaborativo</dd>
             </div>
             <div>
               <dt>∞</dt>
@@ -249,12 +256,14 @@ export default function Home() {
           que realmente comunica valor, vamos conversar.
         </p>
         <a
-          className="button button-primary"
-          href="https://github.com/Chellyton"
+          className="button button-whatsapp"
+          href={whatsappUrl}
           target="_blank"
           rel="noreferrer"
+          aria-label="Conversar com Chellyton sobre um projeto pelo WhatsApp"
         >
-          Falar com Chellyton <span aria-hidden="true">↗</span>
+          <IconBrandWhatsapp size={19} stroke={1.8} aria-hidden="true" />
+          Conversar sobre meu projeto
         </a>
       </section>
 
