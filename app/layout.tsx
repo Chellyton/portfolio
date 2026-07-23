@@ -13,6 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://chellyton.com.br"),
   title: "Chellyton | Desenvolvedor Web",
   description:
     "Portfólio de Chellyton, formando em Engenharia de Software e desenvolvedor de sites modernos, responsivos e focados em resultado.",
@@ -26,6 +27,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Chellyton", url: "https://github.com/Chellyton" }],
   creator: "Chellyton",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "Chellyton | Sites que transformam presença em confiança",
     description:
