@@ -1,4 +1,5 @@
 import { IconBrandWhatsapp } from "@tabler/icons-react";
+import Image from "next/image";
 
 const whatsappUrl =
   "https://wa.me/5561981075351?text=Ol%C3%A1%2C%20Chellyton!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20site.";
@@ -132,10 +133,13 @@ export default function Home() {
         <div className="portrait-column" aria-label="Retrato de Chellyton">
           <div className="portrait-glow" />
           <div className="portrait-frame">
-            <img
+            <Image
               src="/chellyton-portrait.png"
               alt="Chellyton, desenvolvedor web e formando em Engenharia de Software"
-              fetchPriority="high"
+              width={1024}
+              height={1536}
+              priority
+              sizes="(min-width: 1020px) 430px, 88vw"
             />
             <span className="portrait-corner portrait-corner-top" />
             <span className="portrait-corner portrait-corner-bottom" />
