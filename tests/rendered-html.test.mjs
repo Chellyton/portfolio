@@ -40,6 +40,19 @@ test("server-renders Chellyton's portfolio", async () => {
   assert.match(html, /renato-silva-advocacia\.vercel\.app/);
   assert.match(html, /advocacia-almeida-rodrigues\.vercel\.app/);
   assert.doesNotMatch(html, /react-loading-skeleton|codex-preview/i);
+  assert.doesNotMatch(html, /url\([A-Z]:[\\/]|_vinext_fonts/i);
+});
+
+test("keeps static assets outside the Pages Worker", async () => {
+  const routes = JSON.parse(
+    await readFile(new URL("../public/_routes.json", import.meta.url), "utf8"),
+  );
+
+  assert.deepEqual(routes, {
+    version: 1,
+    include: ["/*"],
+    exclude: ["/assets/*", "/chellyton-portrait.png", "/og.png"],
+  });
 });
 
 test("keeps the production dependencies free of unused database tooling", async () => {

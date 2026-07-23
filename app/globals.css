@@ -13,6 +13,8 @@
   --purple-dark: #5e20a5;
   --magenta: #f054d9;
   --max-width: 1220px;
+  --font-geist-sans: "Inter", "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
+  --font-geist-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, monospace;
 }
 
 * {
@@ -31,7 +33,7 @@ body {
     radial-gradient(circle at 4% 28%, rgba(75, 22, 126, 0.08), transparent 25rem),
     var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-family: var(--font-geist-sans);
   font-synthesis: none;
   overflow-x: hidden;
 }
