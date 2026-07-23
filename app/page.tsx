@@ -139,6 +139,7 @@ export default function Home() {
               width={1024}
               height={1536}
               priority
+              unoptimized
               sizes="(min-width: 1020px) 430px, 88vw"
             />
             <span className="portrait-corner portrait-corner-top" />

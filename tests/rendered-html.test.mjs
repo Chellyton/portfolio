@@ -32,6 +32,7 @@ test("server-renders Chellyton's portfolio", async () => {
   assert.match(html, /Chellyton \| Desenvolvedor Web/);
   assert.match(html, /Sites que transformam/);
   assert.match(html, /chellyton-portrait\.png/);
+  assert.doesNotMatch(html, /_vinext\/image/);
   assert.match(html, /wa\.me\/5561981075351/);
   assert.match(html, /Conversar sobre meu projeto/);
   assert.match(html, /Processo colaborativo/);
