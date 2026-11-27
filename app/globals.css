@@ -987,3 +987,202 @@ footer > a:last-child:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ===================================================================
+   Núcleo 3D do topo (HeroScene, Three.js) — fica atrás do retrato
+   =================================================================== */
+.hero-scene {
+  position: absolute;
+  inset: -18% -58% -8%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, black 72%, transparent 100%);
+}
+
+.hero-scene.hero-scene-pronta {
+  opacity: 1;
+}
+
+.hero-scene canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.portrait-frame,
+.portrait-note {
+  z-index: 1;
+}
+
+/* ===================================================================
+   Portfólio separado por área (Advocacia / Saúde)
+   =================================================================== */
+.group-switch,
+.project-group {
+  width: min(100%, var(--max-width));
+  margin-inline: auto;
+}
+
+.group-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 56px;
+}
+
+.group-switch a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  background: rgba(13, 8, 18, 0.7);
+  color: var(--muted-strong);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease;
+}
+
+.group-switch a span {
+  color: var(--purple-bright);
+}
+
+.group-switch a:hover,
+.group-switch a:focus-visible {
+  border-color: rgba(189, 125, 255, 0.5);
+  background: rgba(94, 32, 165, 0.18);
+  color: var(--foreground);
+}
+
+.project-group + .project-group {
+  margin-top: 96px;
+}
+
+.group-heading {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 30px;
+  padding-left: 18px;
+  border-left: 1px solid rgba(189, 125, 255, 0.4);
+}
+
+.group-heading .section-kicker {
+  margin: 0;
+}
+
+.group-heading h3 {
+  margin: 0;
+  max-width: 22ch;
+  font-size: clamp(1.9rem, 6vw, 3.1rem);
+  font-weight: 560;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.group-heading p:last-child {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* ===================================================================
+   Prévia LIVE: o site rola sozinho dentro da moldura (efeito "GIF")
+   =================================================================== */
+.preview-rolo {
+  position: absolute;
+  inset: 0;
+  animation: rolar-previa 24s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  animation-play-state: paused;
+  will-change: transform;
+}
+
+.preview-viewport iframe {
+  height: 2600px;
+}
+
+.project-card.ao-vivo .preview-rolo {
+  animation-play-state: running;
+}
+
+.project-card.ao-vivo:hover .preview-rolo {
+  animation-play-state: paused;
+}
+
+@keyframes rolar-previa {
+  0%, 8% { transform: translateY(0); }
+  46%, 56% { transform: translateY(var(--rolagem, 0px)); }
+  94%, 100% { transform: translateY(0); }
+}
+
+/* linhas de varredura + brilho de tela (bem sutis) */
+.preview-scan {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px),
+    radial-gradient(120% 80% at 50% 0%, transparent 55%, rgba(6, 3, 9, 0.35));
+  mix-blend-mode: overlay;
+}
+
+/* inclinação 3D da moldura seguindo o mouse */
+.project-preview {
+  position: relative;
+  transform: perspective(1400px) rotateX(var(--inclina-x, 0deg)) rotateY(var(--inclina-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 380ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.project-preview::after {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--brilho-x, 50%) var(--brilho-y, 0%), rgba(189, 125, 255, 0.16), transparent 45%);
+  content: "";
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.project-card:hover .project-preview::after {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-rolo {
+    animation: none;
+  }
+
+  .project-preview {
+    transform: none;
+  }
+}
+
+/* cards pares: a prévia vai para a direita, então as larguras das colunas também invertem
+   (antes a prévia ficava espremida na coluna estreita) */
+@media (min-width: 1020px) {
+  .project-card:nth-child(even) {
+    grid-template-columns: minmax(330px, 0.55fr) minmax(0, 1.45fr);
+  }
+}
+
+/* títulos dos cards cabem na coluna de texto mesmo com nomes longos ("Dermatologia") */
+@media (min-width: 1020px) {
+  .project-copy h3 {
+    font-size: clamp(1.9rem, 2.9vw, 2.75rem);
+    overflow-wrap: break-word;
+  }
+}
+
+/* a cena 3D é maior que o retrato de propósito; corta o que sobra nas laterais (sem rolagem lateral no celular) */
+.hero {
+  overflow-x: clip;
+}

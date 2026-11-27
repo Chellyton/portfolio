@@ -39,6 +39,11 @@ test("server-renders Chellyton's portfolio", async () => {
   assert.match(html, /danielle-mesquita-advocacia\.vercel\.app/);
   assert.match(html, /renato-silva-advocacia\.vercel\.app/);
   assert.match(html, /advocacia-almeida-rodrigues\.vercel\.app/);
+  assert.match(html, /previas-iota\.vercel\.app\/demo-odonto/);
+  assert.match(html, /previas-iota\.vercel\.app\/demo-estetica/);
+  assert.match(html, /previas-iota\.vercel\.app\/demo-orto/);
+  assert.match(html, /id="advocacia"/);
+  assert.match(html, /id="saude"/);
   assert.doesNotMatch(html, /react-loading-skeleton|codex-preview/i);
   assert.doesNotMatch(html, /url\([A-Z]:[\\/]|_vinext_fonts/i);
 });

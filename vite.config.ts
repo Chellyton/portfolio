@@ -13,7 +13,9 @@ const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 
 const localBindingConfig = {
   main: "./worker/index.ts",
-  compatibility_flags: ["nodejs_compat"],
+  // nodejs_compat já vem do wrangler.toml; repetir aqui faz o `vinext dev` falhar.
+  // O React em modo dev usa WeakRef, que o workerd só libera com esta flag (só ambiente local).
+  compatibility_flags: ["enable_weak_ref"],
   d1_databases: d1
     ? [
         {

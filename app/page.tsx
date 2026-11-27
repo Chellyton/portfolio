@@ -1,5 +1,7 @@
 import { IconBrandWhatsapp } from "@tabler/icons-react";
 import Image from "next/image";
+import HeroScene from "./components/HeroScene";
+import ProjectEffects from "./components/ProjectEffects";
 
 const whatsappUrl =
   "https://wa.me/5561981075351?text=Ol%C3%A1%2C%20Chellyton!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20um%20projeto%20de%20site.";
@@ -14,6 +16,8 @@ const projects = [
     url: "https://danielle-mesquita-advocacia.vercel.app/",
     domain: "danielle-mesquita-advocacia.vercel.app",
     accent: "violet",
+    category: "advocacia",
+    tags: ["UI/UX", "Responsivo", "Front-end"],
   },
   {
     number: "02",
@@ -24,6 +28,8 @@ const projects = [
     url: "https://renato-silva-advocacia.vercel.app/",
     domain: "renato-silva-advocacia.vercel.app",
     accent: "electric",
+    category: "advocacia",
+    tags: ["UI/UX", "Responsivo", "Front-end"],
   },
   {
     number: "03",
@@ -34,6 +40,61 @@ const projects = [
     url: "https://advocacia-almeida-rodrigues.vercel.app/",
     domain: "advocacia-almeida-rodrigues.vercel.app",
     accent: "magenta",
+    category: "advocacia",
+    tags: ["UI/UX", "Responsivo", "Front-end"],
+  },
+  {
+    number: "04",
+    title: "Moura Odontologia",
+    label: "Odontologia · projeto-conceito",
+    description:
+      "Consultório com implantes e lentes em destaque, uma faixa que responde ao medo de dor e de preço e um único botão de WhatsApp por tela no celular.",
+    url: "https://previas-iota.vercel.app/demo-odonto/",
+    domain: "previas-iota.vercel.app/demo-odonto",
+    accent: "violet",
+    category: "saude",
+    tags: ["Odontologia", "Mobile first", "WCAG AA"],
+  },
+  {
+    number: "05",
+    title: "Prado Dermatologia",
+    label: "Dermatologia estética · projeto-conceito",
+    description:
+      "Seletor “Qual é a sua queixa?”: a paciente escolhe o que incomoda, entende como a médica avalia e agenda com a queixa já escrita no WhatsApp.",
+    url: "https://previas-iota.vercel.app/demo-estetica/",
+    domain: "previas-iota.vercel.app/demo-estetica",
+    accent: "magenta",
+    category: "saude",
+    tags: ["Interação", "Ética CFM", "WCAG AA"],
+  },
+  {
+    number: "06",
+    title: "Rocha Ortopedia",
+    label: "Ortopedia e esporte · projeto-conceito",
+    description:
+      "Boneco interativo “Onde dói?” com pontos nas articulações e uma escada que mostra a cirurgia como o último degrau do tratamento.",
+    url: "https://previas-iota.vercel.app/demo-orto/",
+    domain: "previas-iota.vercel.app/demo-orto",
+    accent: "electric",
+    category: "saude",
+    tags: ["Ortopedia", "SVG interativo", "WCAG AA"],
+  },
+];
+
+type Project = (typeof projects)[number];
+
+const groups = [
+  {
+    id: "advocacia",
+    kicker: "/ Advocacia",
+    title: "Escritórios que precisavam de autoridade sem distância.",
+    note: "Sites publicados para advogados e escritórios do Distrito Federal.",
+  },
+  {
+    id: "saude",
+    kicker: "/ Saúde",
+    title: "Clínicas e consultórios, nicho por nicho.",
+    note: "Projetos-conceito com marcas fictícias: cada um resolve a principal dúvida do paciente daquele nicho.",
   },
 ];
 
@@ -116,8 +177,8 @@ export default function Home() {
 
           <dl className="hero-stats">
             <div>
-              <dt>03</dt>
-              <dd>Sites publicados</dd>
+              <dt>06</dt>
+              <dd>Projetos no ar</dd>
             </div>
             <div>
               <dt>1:1</dt>
@@ -131,6 +192,7 @@ export default function Home() {
         </div>
 
         <div className="portrait-column" aria-label="Retrato de Chellyton">
+          <HeroScene />
           <div className="portrait-glow" />
           <div className="portrait-frame">
             <Image
@@ -164,62 +226,32 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="projects-list">
-          {projects.map((project) => (
-            <article className="project-card" key={project.title}>
-              <div className={`project-preview accent-${project.accent}`}>
-                <div className="browser-bar" aria-hidden="true">
-                  <div className="browser-dots">
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                  <div className="browser-address">{project.domain}</div>
-                  <span className="browser-live">LIVE</span>
-                </div>
-
-                <div className="preview-viewport">
-                  <div className="preview-fallback" aria-hidden="true">
-                    <span>{project.number}</span>
-                    <strong>{project.title}</strong>
-                    <small>Visualização do projeto</small>
-                  </div>
-                  <iframe
-                    src={project.url}
-                    title={`Preview do projeto ${project.title}`}
-                    loading="lazy"
-                    tabIndex={-1}
-                    aria-hidden="true"
-                  />
-                </div>
-              </div>
-
-              <div className="project-info">
-                <div className="project-number">{project.number}</div>
-                <div className="project-copy">
-                  <p>{project.label}</p>
-                  <h3>{project.title}</h3>
-                  <p className="project-description">{project.description}</p>
-                  <div className="project-tags" aria-label="Características">
-                    <span>UI/UX</span>
-                    <span>Responsivo</span>
-                    <span>Front-end</span>
-                  </div>
-                </div>
-                <a
-                  className="project-link"
-                  href={project.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Abrir o site ${project.title} em uma nova aba`}
-                >
-                  <span>Visitar site</span>
-                  <b aria-hidden="true">↗</b>
-                </a>
-              </div>
-            </article>
+        <nav className="group-switch" aria-label="Categorias de projetos">
+          {groups.map((g) => (
+            <a key={g.id} href={`#${g.id}`}>
+              {g.kicker.replace("/ ", "")}
+              <span>{String(projects.filter((p) => p.category === g.id).length).padStart(2, "0")}</span>
+            </a>
           ))}
-        </div>
+        </nav>
+
+        {groups.map((group) => (
+          <div className="project-group" id={group.id} key={group.id}>
+            <div className="group-heading">
+              <p className="section-kicker">{group.kicker}</p>
+              <h3>{group.title}</h3>
+              <p>{group.note}</p>
+            </div>
+            <div className="projects-list">
+              {projects
+                .filter((project) => project.category === group.id)
+                .map((project) => (
+                  <ProjectCard project={project} key={project.title} />
+                ))}
+            </div>
+          </div>
+        ))}
+        <ProjectEffects />
       </section>
 
       <section className="about-section" id="sobre">
@@ -287,5 +319,65 @@ export default function Home() {
         </a>
       </footer>
     </main>
+  );
+}
+
+function ProjectCard({ project }: { project: Project }) {
+  return (
+    <article className="project-card">
+      <div className={`project-preview accent-${project.accent}`}>
+        <div className="browser-bar" aria-hidden="true">
+          <div className="browser-dots">
+            <span />
+            <span />
+            <span />
+          </div>
+          <div className="browser-address">{project.domain}</div>
+          <span className="browser-live">LIVE</span>
+        </div>
+
+        <div className="preview-viewport">
+          <div className="preview-fallback" aria-hidden="true">
+            <span>{project.number}</span>
+            <strong>{project.title}</strong>
+            <small>Visualização do projeto</small>
+          </div>
+          <div className="preview-rolo">
+            <iframe
+              src={project.url}
+              title={`Preview do projeto ${project.title}`}
+              loading="lazy"
+              tabIndex={-1}
+              aria-hidden="true"
+            />
+          </div>
+          <span className="preview-scan" aria-hidden="true" />
+        </div>
+      </div>
+
+      <div className="project-info">
+        <div className="project-number">{project.number}</div>
+        <div className="project-copy">
+          <p>{project.label}</p>
+          <h3>{project.title}</h3>
+          <p className="project-description">{project.description}</p>
+          <div className="project-tags" aria-label="Características">
+            {project.tags.map((tag) => (
+              <span key={tag}>{tag}</span>
+            ))}
+          </div>
+        </div>
+        <a
+          className="project-link"
+          href={project.url}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Abrir o site ${project.title} em uma nova aba`}
+        >
+          <span>Visitar site</span>
+          <b aria-hidden="true">↗</b>
+        </a>
+      </div>
+    </article>
   );
 }
