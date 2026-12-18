@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://chellyton.com.br"),
   title: "Chellyton | Desenvolvedor Web",
   description:
-    "Portfólio de Chellyton, formando em Engenharia de Software e desenvolvedor de sites modernos, responsivos e focados em resultado.",
+    "Portfólio de Chellyton, bacharel em Engenharia de Software e desenvolvedor de sites modernos, responsivos e focados em resultado.",
   keywords: [
     "Chellyton",
     "desenvolvedor web",

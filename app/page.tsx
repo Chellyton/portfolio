@@ -156,8 +156,8 @@ export default function Home() {
           </h1>
 
           <p className="hero-lead">
-            Sou Chellyton, formando em Engenharia de Software e desenvolvedor
-            web. Crio experiências digitais modernas, responsivas e pensadas
+            Sou Chellyton, desenvolvedor web e bacharel em Engenharia de
+            Software. Crio experiências digitais modernas, responsivas e pensadas
             para fazer negócios serem vistos — e lembrados.
           </p>
 
@@ -197,7 +197,7 @@ export default function Home() {
           <div className="portrait-frame">
             <Image
               src="/chellyton-portrait.png"
-              alt="Chellyton, desenvolvedor web e formando em Engenharia de Software"
+              alt="Chellyton, desenvolvedor web e bacharel em Engenharia de Software"
               width={1024}
               height={1536}
               priority

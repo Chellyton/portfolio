@@ -1,6 +1,6 @@
 # Portfólio Chellyton
 
-Portfólio profissional de Chellyton, desenvolvedor web e formando em
+Portfólio profissional de Chellyton, desenvolvedor web e bacharel em
 Engenharia de Software.
 
 ## Requisitos
